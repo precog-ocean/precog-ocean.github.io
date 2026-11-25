@@ -104,10 +104,15 @@ That may sound technical, but each step is really just teaching the computer to 
 
 Before analysing data, the notebook activates a virtual environment:
 
-```bash
-cd ..
-source .venv/bin/activate
-```
+<div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
+  <iframe 
+    src="https://www.youtube.com/embed/YxGHT7ya9Zg?autoplay=1&mute=0" 
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+    referrerpolicy="strict-origin-when-cross-origin" 
+    allowfullscreen>
+  </iframe>
+</div>
 
 A virtual environment is like a self-contained toolbox for a project. It keeps the packages needed for this workflow
 separate from other Python projects on your computer, reducing the risk that one project’s software breaks another’s.
