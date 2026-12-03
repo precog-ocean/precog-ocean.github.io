@@ -24,30 +24,14 @@ tagline: "" #this stops the first paragraph/line appearing in the header!
 
 ---
 
-# Introduction
+## Table of Contents
 
-Primary production by marine microorganisms in the sunlit surface ocean converts dissolved inorganic carbon (DIC)
-into organic matter, a fraction of which sinks and is remineralised at depth. This decay of organic matter at depth
-injects regenerated DIC into the ocean interior, which then accumulates with the pre-existing (i.e. pre-formed) DIC.
-This pathway is known as the biological carbon pump (BCP). Although the BCP involves only a small standing stock of
-living biomass when compared to the total DIC in the ocean interior (~10 <i>vs</i> ~40,000 Petagrams of
-C, [Wilson and Planchat (2026)](https://www.sciencedirect.com/science/chapter/referencework/pii/B9780443157486001064)),
-it is the major conduit through which organic carbon passes from the surface ocean to the deep ocean. By transporting
-carbon to depth, the BCP helps maintain the vertical DIC gradient, with lower concentrations in the surface ocean and
-higher concentrations at depth. The regenerated carbon delivered to the interior by the BCP can remain isolated from the
-atmosphere for centuries to millennia, making the BCP an important mechanism for long-term ocean carbon storage.
-For a fresh-off the press review on all aspects of the BCP please have a look
-at [Wilson and Planchat (2026).](https://www.sciencedirect.com/science/chapter/referencework/pii/B9780443157486001064)
-
-The particulate organic carbon flux (POC) is a central component of ocean biogeochemical cycling and the biological
-carbon pump (BCP). This quantity measures the amount of organic carbon particles passing through a unit area of a depth
-horizon per unit time [mol C m<sup>-2</sup> s<sup>-1</sup>]. The deeper these particles travel before decaying and being
-remineralised into regenerated DIC, the longer the carbon remains locked into the interior and away from contact with
-the atmosphere, where it could undergo gas exchange and re-equilibrate if brought up to the surface. Quantifying how
-BCP-driven carbon storage changes under a changing climate is therefore essential for understanding the ocean’s role in
-the global carbon cycle.
-Earth system models (ESMs) simulate the coupled physical, biological, and biogeochemical processes that mediate BCP
-strength and carbon sequestration.
+- [What beginners can learn here](#what-beginners-can-learn-here)
+  - [Takeaways](#takeaways)
+- [Workflow overview](#workflow-overview)
+  - [Part 1. Installation](#part-1-installation)
+  - [Part 2. Getting familiarised with `precog-esgf-intake`](#part-2-getting-familiarised-with-precog-esgf-intake)
+- [You got the data. Time to inspect](#you-got-the-data-time-to-inspect)
 
 ## What beginners can learn here
 
@@ -57,16 +41,14 @@ software we
 developed called```precod-esgf-intake```
 to discover, validate, filter through search results and ultimately download Earth System Model outputs.
 
-Firstly, this practice is based on a
-beginner-friendly [Jupyter notebook workflow](https://github.com/precog-ocean/precog-esgf-intake/blob/main/notebooks/Workflow_Example_POCflux.ipynb)
-that guides you through
-the installation of the```precod-esgf-intake``` software and how to configure your Python virtual environment
-to use the software. Then in a second video, it takes you through using the software via the Jupyter Notebook. If 
-you're curious about the actual source code [you can check it out here](https://github.com/precog-ocean/precog-esgf-intake). But you do not
-need to be a coding savage to follow along. The key idea is that coding lets us turn a huge, scattered scientific 
-data catalogue into a manageable, reproducible research workflow.
+This practice is based on a beginner-friendly [Jupyter notebook](https://github.com/precog-ocean/precog-esgf-intake/blob/main/notebooks/Workflow_Example_POCflux.ipynb)
+that first guides you through the installation of ```precod-esgf-intake``` and how to configure your Python 
+virtual environment. Then, it takes you through a workflow example showing you how to use the CLI 
+software. If you're curious about the actual source code [you can check it out here](https://github.com/precog-ocean/precog-esgf-intake). But you do not need to be a coding savage to follow along. 
+The key idea is that coding lets us turn a huge, scattered scientific data catalogue into a manageable, reproducible 
+research workflow.
 
-## Takeaways
+### Takeaways
 
 Coding in science is not about memorising commands. It is about building a **reliable, reproducible and documented**
 path for a scientific question to be addressed using evidence or data you can trust (most of the time given some
@@ -90,7 +72,9 @@ Climate-model archives contain enormous amounts of data: different models, exper
 and file formats. Searching manually would be slow, inconsistent, and easy to get wrong.
 The notebook uses ```precog-esgf-intake``` to automate this data discovery process.
 
-**The workflow presented here has the following objectives:**
+## Workflow overview
+
+The workflow presented here has the following objectives:
 
 - Guide you through installing ```precog-esgf-intake``` and setting up a Python environment on your machine.
 - Show you how to search across the ESGF catalogue using ```precog-esgf-intake```.
@@ -98,9 +82,11 @@ The notebook uses ```precog-esgf-intake``` to automate this data discovery proce
   ```precog-esgf-intake```.
 
 That may sound technical, but each step is really just teaching the computer to do something repetitive on your
-behalf, which will potentially save you a lot of time.
+behalf, which will potentially save you a lot of time. 
 
-**So let's get started**
+🦑**So let's get started**🦑
+
+### Part 1. Installation
 
 First things first, follow along the video tutorial below to install a copy of ```precog-esgf-intake``` onto your
 machine and configure your virtual environment correctly.
@@ -117,28 +103,27 @@ machine and configure your virtual environment correctly.
 
 <br>
 
-## Now let's get familiarised with how to use```precog-esgf-intake```
-
-### What are we looking for?
+### Part 2. Getting familiarised with ```precog-esgf-intake```
 
 We are now going to automate a search across the many endpoint nodes of the Earth System Grid Federation (ESGF)
 archive for two variables produced as part of simulation outputs in IPCC-class Earth System Models:
 
-```expc```: export production of particulate organic carbon (a fully resolved gridded field in Time,Lat,Lon,Depth) -
-essentially another name for the POC flux, usually reported in SI units of mol C m<sup>-2</sup> s<sup>-1</sup>.
+| Variable  | Description |
+|-----------|-------------|
+| `expc`    | Export production of particulate organic carbon (POC flux), a fully resolved gridded field in time, latitude, longitude, and depth. It is usually reported in SI units of mol C m<sup>-2</sup> s<sup>-1</sup>. |
+| `epc100`  | Export production at 100 m depth: essentially a two-dimensional slice of the `expc` field, with depth fixed to 100 m or the closest available model depth, depending on how the model’s vertical grid is defined. |
 
-```epc100```: export production at 100 m depth (essentially a '2D' slice of the `expc` field where Depth is fixed to
-100 m or closest to this depth - depending on how the model boxes are defined in the vertical).
 
 
 Now let's resume our workflow. Follow the video below to execute terminal-like prompts from within the Jupyter
 Notebook shipped with ```precog-esgf-intake```, just as if you were executing ```precog-esgf-intake``` in any terminal
 window.
 
-In the end, you'll be able to do a search across the ESGF catalogue and automatically download some outputs from a
-simulation run of the UK Earth System Model (UKESM), check for
-file integrity and automatically download model gridcell variables such as ```areacello``` and ```volcello```. These
-variables describe the geometry of an Earth system model’s ocean grid: the area represented by each horizontal
+In the end, you'll be able to: **(i)** do a search across the ESGF catalogue, **(ii)** automatically download some 
+outputs 
+from a simulation run of the UK Earth System Model (UKESM), **(iii)** check for
+file integrity and **(iv)** automatically download model gridcell variables such as ```areacello``` and ```volcello```. 
+These variables describe the geometry of an Earth system model’s ocean grid: the area represented by each horizontal
 cell and the volume represented by each three-dimensional cell (things we need in order to calculate global
 inventories - but that's a subject for another blogpost).
 
@@ -152,10 +137,10 @@ inventories - but that's a subject for another blogpost).
   </iframe>
 </div>
 
-## You got the data, now let's inspect it.
+## You got the data. Time to inspect
 
-In the next blog post, we will inspect and visualise the data and calculate the total BCP-driven carbon storage in the
-ocean interior for a given simulation year. We will also compute the transfer efficiency (T<sub>eff</sub>), a metric of
-BCP strength that describes the fraction of exported organic carbon reaching a given depth before remineralisation and plot
-the global mean POC flux depth profile, with shaded intervals representing one standard deviation around the mean, 
-so stay tuned.
+In the next blog post, we will visualise the downloaded outputs and use them to calculate the total Carbon stored in
+the ocean interior by the Biological Carbon Pump (BCP) for a selected simulation year. We will also calculate the 
+transfer efficiency (T<sub>eff</sub>), a measure of BCP strength that quantifies the fraction 
+of exported organic Carbon that reaches a given depth before remineralisation. Finally, we will plot the global-mean
+POC-flux depth profile, including shaded intervals representing one standard deviation around the mean—so stay tuned!
